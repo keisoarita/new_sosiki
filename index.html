@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【新体制組織図】インタラクティブ組織図＆役割マッピング</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* ハイライト用アニメーション */
+        .highlight-pulse {
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.2);
+            transform: scale(1.03);
+            z-index: 50;
+        }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0px rgba(99, 102, 241, 0.5); }
+            100% { box-shadow: 0 0 0 12px rgba(99, 102, 241, 0); }
+        }
+        /* マイルドな透明度変化 */
+        .dimmed {
+            opacity: 0.35;
+            filter: grayscale(40%);
+            transition: all 0.4s ease;
+        }
+        .org-node {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col pb-12">
+
+    <!-- ヘッダー -->
+    <header class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white py-6 px-4 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <span class="bg-indigo-500 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">New Structure v6.2</span>
+                <h1 class="text-2xl md:text-3xl font-bold mt-1 tracking-tight">新体制 組織図 ＆ 役割マッピング</h1>
+                <p class="text-slate-300 text-sm mt-1">「北山代表 ➔ DB ➔ 藤原COO」へ直通。管理本部（有田・上川・古賀）はライン外のダッシュボード精査運営に専念。</p>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-800/80 p-3 rounded-lg border border-slate-700 max-w-md">
+                <i class="text-indigo-400 shrink-0 w-5 h-5" data-lucide="shield"></i>
+                <p class="text-xs text-slate-300">
+                    <span class="font-bold text-white block">ダッシュボード直通・新体制</span>
+                    各メンバーの役割詳細やLTV向上、報告ルートを明確に定義。課題ボタンを押すと解決責任者が点灯します。
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- 左側：組織図 (Col 8) -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden">
+                <h2 class="text-lg font-bold mb-6 flex items-center gap-2 text-slate-900">
+                    <i data-lucide="git-branch" class="text-indigo-600"></i>
+                    短縮一元化指示系統 組織図
+                </h2>
+
+                <!-- 組織図コンテナ -->
+                <div class="flex flex-col items-center relative">
+                    
+                    <!-- 1. 経営・マーケティング層 -->
+                    <div id="role-kitayama" class="org-node w-full max-w-sm p-4 bg-slate-900 text-white rounded-xl border border-slate-800 shadow-md text-center">
+                        <span class="text-xs text-slate-400 font-medium">【経営・マーケティング層】</span>
+                        <h3 class="text-lg font-bold mt-0.5">北山 耕二</h3>
+                        <p class="text-xs text-indigo-300 font-medium mt-0.5">代表取締役 / マーケティング統括に専念</p>
+                    </div>
+
+                    <!-- システム接続ライン -->
+                    <div class="flex flex-col items-center my-2">
+                        <div class="w-0.5 h-8 bg-slate-300"></div>
+                    </div>
+
+                    <!-- 2. 経営要望ダッシュボード ＆ 管理本部（並列システム） -->
+                    <div class="w-full flex flex-col md:flex-row md:justify-between items-stretch gap-4 max-w-2xl relative">
+                        
+                        <!-- 左：要望ダッシュボード（直通ルート） -->
+                        <div id="role-dashboard" class="org-node flex-1 bg-blue-50 border-2 border-dashed border-blue-400 p-4 rounded-xl flex flex-col justify-center items-center text-center shadow-sm">
+                            <span class="text-[10px] text-blue-600 font-bold tracking-wider uppercase">SYSTEM HUB</span>
+                            <h4 class="font-bold text-slate-900 text-sm mt-0.5 flex items-center gap-1.5 justify-center">
+                                <i data-lucide="layout-dashboard" class="text-blue-500 w-4 h-4"></i>
+                                💻 経営要望ダッシュボード
+                            </h4>
+                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">社長要望を自動プールし、管理本部が現場向けTODOに精密翻訳して藤原COOへ直通する中継拠点</p>
+                        </div>
+
+                        <!-- 右：管理本部（ライン外の運営サポート・コンプラ機関） -->
+                        <div id="role-admin-hq" class="org-node flex-1 bg-slate-50 border border-slate-200 p-4 rounded-xl shadow-sm relative">
+                            <span class="absolute -top-2.5 right-3 bg-slate-800 text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">AUDIT & SUPPORT</span>
+                            <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5 mb-1.5">
+                                <i data-lucide="scale" class="text-slate-600 w-4 h-4"></i>
+                                管理本部 (取締役)
+                            </h4>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="bg-white p-1.5 rounded border border-slate-150 flex justify-between items-center">
+                                    <span class="font-bold text-slate-700">有田 圭壯</span>
+                                    <span class="text-[9px] text-slate-400 font-semibold">CFO / クレーム窓口</span>
+                                </div>
+                                <div class="bg-white p-1.5 rounded border border-slate-150 flex justify-between items-center bg-indigo-50/20">
+                                    <span class="font-bold text-slate-700">上川 麻衣</span>
+                                    <span class="text-[9px] text-indigo-600 font-bold">取締役 / 規律・発言指導</span>
+                                </div>
+                                <div class="bg-white p-1.5 rounded border border-slate-150 flex justify-between items-center">
+                                    <span class="font-bold text-slate-700">古賀 祥子</span>
+                                    <span class="text-[9px] text-slate-400 font-semibold">Mgr / システム考案</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- 接続ライン -->
+                    <div class="flex flex-col items-center my-2">
+                        <div class="w-0.5 h-8 bg-slate-300"></div>
+                    </div>
+
+                    <!-- 3. 指示の受け口・執行役 COO -->
+                    <div id="role-fujiwara" class="org-node w-full max-w-md p-4 bg-indigo-900 text-white rounded-xl border border-indigo-950 shadow-md text-center relative">
+                        <span class="text-[10px] text-indigo-300 font-bold tracking-wider uppercase block">EXEC COO</span>
+                        <h3 class="text-base font-bold mt-0.5">藤原 芹花</h3>
+                        <p class="text-xs text-indigo-200 mt-1 leading-relaxed font-bold">
+                            【売上管理・組織指揮・並木グループ面談・LTV指揮】
+                        </p>
+                        <p class="text-[10px] text-indigo-300 mt-1.5 text-left bg-indigo-950/60 p-2 rounded border border-indigo-800">
+                            ・並木スタッフ7名の面談を当面の間すべて担当（月1回）<br>
+                            ・米田店長・横川店から週次報告を受け進捗確認<br>
+                            ・来栖かな部長のLTV・顧客満足を週次指導＆月次で北山さんへ報告
+                        </p>
+                    </div>
+
+                    <!-- 接続ライン -->
+                    <div class="flex flex-col items-center my-2">
+                        <div class="w-0.5 h-8 bg-slate-300"></div>
+                    </div>
+
+                    <!-- 4. MUSE FIT事業部 部長 -->
+                    <div id="role-kurusu" class="org-node w-full max-w-md p-4 bg-indigo-700 text-white rounded-xl border border-indigo-800 shadow-md text-center">
+                        <span class="text-[10px] text-indigo-200 font-bold tracking-wider uppercase block">DEPARTMENT MANAGER</span>
+                        <h3 class="text-base font-bold mt-0.5">来栖 かな <span class="text-xs font-normal text-indigo-300">（MUSE FIT事業部 部長）</span></h3>
+                        <p class="text-xs text-indigo-100 mt-1 leading-relaxed font-bold">
+                            【現場サポート・LTV & 顧客満足浸透・石井店長面談】
+                        </p>
+                        <p class="text-[10px] text-indigo-100 mt-1.5 text-left bg-indigo-800/60 p-2 rounded border border-indigo-600">
+                            ・横川店石井店長との個別面談（月1回・一緒に悩みを聞く姿勢）<br>
+                            ・退会率改善、顧客および従業員満足度向上の仕組みを現場浸透<br>
+                            ・月末までに翌月テーマを藤原COOと相談、週次でテーマ進捗を報告
+                        </p>
+                    </div>
+
+                    <!-- 接続ライン -->
+                    <div class="flex flex-col items-center my-2">
+                        <div class="w-0.5 h-8 bg-slate-300"></div>
+                    </div>
+
+                    <!-- 5. 現場店舗（分岐ライン） -->
+                    <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+                        
+                        <!-- 左：並木店 -->
+                        <div class="border border-slate-200 bg-slate-50/50 p-4 rounded-2xl flex flex-col gap-3">
+                            <span class="text-xs font-bold text-emerald-800 bg-emerald-100/60 px-3 py-1 rounded-full text-center flex items-center gap-1.5 justify-center">
+                                <i data-lucide="store" class="w-3.5 h-3.5"></i>
+                                MUSE FIT 並木店 (並木グループ)
+                            </span>
+                            
+                            <!-- 店長 -->
+                            <div id="role-yoneda" class="org-node p-3 bg-white border border-emerald-200 rounded-xl shadow-sm text-left">
+                                <h4 class="font-bold text-slate-800 text-sm text-center">米田 瑞姫 <span class="text-xs font-normal text-slate-500">(店長)</span></h4>
+                                <div class="text-[9px] text-emerald-800 mt-1.5 space-y-1">
+                                    <p>・既存・新規売上管理、新規体験からクロージングまで対応</p>
+                                    <p>・城山(LegLab)、三島(MOB LAB)の週次数値を把握・方向性相談</p>
+                                    <p>・沖森、高梨、宇崎へ日常指導、藤原COOへ毎週月曜日に各種集計報告</p>
+                                </div>
+                            </div>
+                            
+                            <!-- スタッフ -->
+                            <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
+                                <div id="role-mishima" class="org-node p-2 bg-white rounded-lg border border-slate-150 font-medium text-slate-650">三島<span class="text-[8px] block text-slate-400">(MOB)</span></div>
+                                <div id="role-shiroyama" class="org-node p-2 bg-white rounded-lg border border-slate-150 font-medium text-slate-650">城山<span class="text-[8px] block text-slate-400">(Leg)</span></div>
+                                <div id="role-okimori" class="org-node p-2 bg-white rounded-lg border border-slate-150 font-medium text-slate-650">沖森</div>
+                                <div id="role-takanashi" class="org-node p-2 bg-white rounded-lg border border-slate-150 font-medium text-slate-650 col-span-1">高梨</div>
+                                <div id="role-uzaki" class="org-node p-2 bg-white rounded-lg border border-slate-150 font-medium text-slate-650 col-span-2">宇崎</div>
+                            </div>
+                        </div>
+
+                        <!-- 右：横川店 -->
+                        <div class="border border-slate-200 bg-slate-50/50 p-4 rounded-2xl flex flex-col gap-3">
+                            <span class="text-xs font-bold text-emerald-800 bg-emerald-100/60 px-3 py-1 rounded-full text-center flex items-center gap-1.5 justify-center">
+                                <i data-lucide="store" class="w-3.5 h-3.5"></i>
+                                MUSE FIT 横川店
+                            </span>
+                            
+                            <!-- 店長 -->
+                            <div id="role-ishii" class="org-node p-3 bg-white border border-emerald-200 rounded-xl shadow-sm text-center">
+                                <h4 class="font-bold text-slate-800 text-sm">石井 鈴緒 <span class="text-xs font-normal text-slate-500">(店長)</span></h4>
+                                <p class="text-[10px] text-emerald-700 mt-1">横川店の売上・通常運営・通常シフト維持を遂行</p>
+                            </div>
+                            
+                            <!-- スタッフ -->
+                            <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                                <div id="role-michinaka" class="org-node p-2 bg-white rounded-lg border border-slate-150 font-medium text-slate-650">道中</div>
+                                <div id="role-kamikawa" class="org-node p-2 bg-white rounded-lg border border-slate-150 font-medium text-slate-650">上川 <span class="text-[8px] text-slate-400 block">(兼務)</span></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 右側：役割マッピング ＆ 課題解決ダッシュボード (Col 4) -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-full flex flex-col">
+                <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-slate-900">
+                    <i data-lucide="check-square" class="text-indigo-600"></i>
+                    課題と役割のマッピング
+                </h2>
+                <p class="text-xs text-slate-500 mb-6 leading-relaxed">
+                    現場に発生する各種課題を選択してください。本体制において、それを誰が責任を持って対処（解決）するのかが左の組織図でハイライトされます。
+                </p>
+
+                <!-- マッピングボタン一覧 -->
+                <div class="flex flex-col gap-3 flex-grow">
+                    
+                    <button onclick="highlightRole('booking-leak')" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-slate-50 transition-all flex items-start gap-3 group">
+                        <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-100 shrink-0">
+                            <i data-lucide="calendar-alert" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-800">Q1. 予約のバッティング・伝達漏れ</h4>
+                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">自店内でのオペレーションのズレや不備は、米田店長・石井店長が即時に対処します。</p>
+                        </div>
+                    </button>
+
+                    <button onclick="highlightRole('booking-heavy')" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-slate-50 transition-all flex items-start gap-3 group">
+                        <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-100 shrink-0">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-800">Q2. 会議等による予約の取りにくさ</h4>
+                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">会議や他業務による店舗空き枠の圧迫は、藤原COOがスケジュール統制し解消します。</p>
+                        </div>
+                    </button>
+
+                    <button onclick="highlightRole('session-careless')" class="w-full text-left p-4 rounded-xl border border-rose-200 hover:border-indigo-400 hover:bg-slate-50 transition-all flex items-start gap-3 group bg-rose-50/10">
+                        <span class="p-2 rounded-lg bg-rose-50 text-rose-600 group-hover:bg-rose-100 shrink-0">
+                            <i data-lucide="message-circle-off" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-850">Q3. セッション中の不用意な発言・気配り</h4>
+                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">言葉遣いや気配り、指導強度のチェック不足は、取締役の上川麻衣が厳しく改善指導します。</p>
+                        </div>
+                    </button>
+
+                    <button onclick="highlightRole('staff-complaints')" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-slate-50 transition-all flex items-start gap-3 group">
+                        <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-100 shrink-0">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-800">Q4. スタッフの精神不満・個別相談窓口</h4>
+                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">店長には言いにくい悩み、精神的な不平不満は、来栖部長が個別面談等を介して吸い上げます。</p>
+                        </div>
+                    </button>
+
+                    <button onclick="highlightRole('audit-compliance')" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-slate-50 transition-all flex items-start gap-3 group">
+                        <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-100 shrink-0">
+                            <i data-lucide="scale" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-800">Q5. コンプラ違反、ルール・モラル徹底指導</h4>
+                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">全社共通ルールや規律、店長モラルの指導徹底は、管理本部の上川取締役・有田CFOが対応します。</p>
+                        </div>
+                    </button>
+
+                </div>
+
+                <button onclick="resetHighlights()" class="mt-4 w-full py-2 border border-slate-200 text-slate-500 hover:bg-slate-50 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    ハイライトをリセットする
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- アプリケーション・ロジック JavaScript -->
+    <script>
+        // Lucide Iconsの初期化
+        window.onload = function() {
+            lucide.createIcons();
+        };
+
+        // 役割ハイライトの制御ロジック
+        function highlightRole(issueType) {
+            // 全体を一律ディム（半透明）にする
+            document.querySelectorAll('.org-node').forEach(node => {
+                node.classList.add('dimmed');
+                node.classList.remove('highlight-pulse');
+            });
+
+            // 課題に応じたメンバーだけを強く照らす
+            switch (issueType) {
+                case 'booking-leak':
+                    // 各店店長（米田、石井）
+                    activateHighlight('role-yoneda');
+                    activateHighlight('role-ishii');
+                    break;
+                case 'booking-heavy':
+                    // 執行役 COO 藤原芹花
+                    activateHighlight('role-fujiwara');
+                    break;
+                case 'session-careless':
+                    // 管理本部・上川麻衣（取締役）へ移譲
+                    activateHighlight('role-admin-hq');
+                    break;
+                case 'staff-complaints':
+                    // MUSE FIT事業部 部長 来栖かな
+                    activateHighlight('role-kurusu');
+                    break;
+                case 'audit-compliance':
+                    // 管理本部
+                    activateHighlight('role-admin-hq');
+                    break;
+                default:
+                    resetHighlights();
+                    break;
+            }
+        }
+
+        // 個別要素のハイライト処理
+        function activateHighlight(elementId) {
+            const target = document.getElementById(elementId);
+            if (target) {
+                target.classList.remove('dimmed');
+                target.classList.add('highlight-pulse');
+            }
+        }
+
+        // リセット処理
+        function resetHighlights() {
+            document.querySelectorAll('.org-node').forEach(node => {
+                node.classList.remove('dimmed');
+                node.classList.remove('highlight-pulse');
+            });
+        }
+    </script>
+</body>
+</html>
